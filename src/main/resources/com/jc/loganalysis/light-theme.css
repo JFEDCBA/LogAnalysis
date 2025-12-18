@@ -1,0 +1,151 @@
+/* =================================================================
+   文件名: light-theme.css
+   描述: 现代浅色办公风格 (Modern Light Theme)
+   适配: JavaFX 智能日志诊断系统
+   ================================================================= */
+
+/* 1. 全局基础设置 */
+.root {
+    /* 背景色：极淡的灰白，比纯白更护眼，增加层次感 */
+    -fx-background-color: #f8f9fa;
+    /* 字体：优先使用系统无衬线字体 */
+    -fx-font-family: 'Segoe UI', 'Microsoft YaHei', 'Roboto', sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* 2. 顶部导航栏 (Top Bar) */
+.top-bar {
+    -fx-background-color: #ffffff;
+    -fx-padding: 15;
+    /* 底部添加一条极细的浅灰分割线 */
+    -fx-border-color: transparent transparent #e5e7eb transparent;
+    -fx-border-width: 1;
+    /* 轻微阴影，营造悬浮感 */
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 2);
+}
+
+.header-label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f2937; /* 深灰黑色，非纯黑，更柔和 */
+}
+
+/* =================================================================
+   3. 核心区域：左右两侧“孪生”样式 (Twin Look)
+   目标：让左边的 TextArea 和右边的 WebView 看起来完全对称
+   ================================================================= */
+
+/* --- 左侧：输入框 (TextArea) --- */
+.text-area {
+    -fx-background-color: transparent; /* 去除 JavaFX 默认的一层外框 */
+}
+
+/* TextArea 的实际内容容器 */
+.text-area .content {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 8px; /* 圆角 8px */
+    -fx-border-color: #d1d5db;  /* 统一边框色：浅灰 */
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+}
+
+/* 聚焦状态：当用户点击输入框时 */
+.text-area:focused .content {
+    -fx-border-color: #3b82f6; /* 变亮蓝 */
+    /* 添加柔和的蓝色光晕 */
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.15), 8, 0, 0, 0);
+}
+
+/* 输入框内的文字样式 */
+.text-area .text {
+    -fx-fill: #374151; /* 深灰文字 */
+    -fx-font-family: 'Consolas', 'JetBrains Mono', monospace; /* 等宽代码字体 */
+    -fx-font-size: 13px;
+}
+
+/* --- 右侧：WebView 的容器 (StackPane) --- */
+/* 注意：必须在 FXML 里给右边的 StackPane 加上 styleClass="web-view-container" */
+.web-view-container {
+    -fx-background-color: #ffffff;
+    /* 下面这四行必须和上面的 .text-area .content 完全一致 */
+    -fx-background-radius: 8px;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    /* 为什么没有写 shadow？为了保持扁平化风格，和左边默认状态一致 */
+}
+
+/* =================================================================
+   4. 按钮样式
+   ================================================================= */
+
+/* --- 主按钮 (开始诊断) --- */
+.action-button {
+    /* 科技蓝渐变背景 */
+    -fx-background-color: linear-gradient(to bottom, #3b82f6, #2563eb);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-background-radius: 6px;
+    -fx-padding: 8 20; /* 上下8，左右20 */
+    -fx-cursor: hand;
+    /* 按钮下方的投影 */
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.3), 8, 0, 0, 2);
+}
+
+.action-button:hover {
+    -fx-background-color: linear-gradient(to bottom, #60a5fa, #3b82f6); /* 悬停变亮 */
+}
+
+.action-button:pressed {
+    -fx-background-color: #1d4ed8; /* 按下变深 */
+    -fx-translate-y: 1; /* 向下移动 1px，产生按压感 */
+    -fx-effect: none; /* 按下时移除阴影 */
+}
+
+/* 禁用状态 (当正在诊断时) */
+.action-button:disabled {
+    -fx-background-color: #9ca3af; /* 灰色 */
+    -fx-opacity: 0.8;
+}
+
+/* --- 次要按钮 (导入/清空/设置) --- */
+.secondary-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #4b5563; /* 灰色文字 */
+    -fx-border-color: #d1d5db; /* 灰色边框 */
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 7 15;
+    -fx-cursor: hand;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #f3f4f6; /* 悬停变浅灰 */
+    -fx-text-fill: #111827; /* 文字变黑 */
+    -fx-border-color: #9ca3af;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #e5e7eb;
+}
+
+/* =================================================================
+   5. 其他辅助样式
+   ================================================================= */
+
+/* 底部状态栏 */
+.bottom-bar {
+    -fx-background-color: #3b82f6; /* 底部通栏蓝色 */
+    -fx-padding: 5 15;
+}
+
+/* 分割线透明化 (配合 SplitPane 使用) */
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.split-pane-divider {
+    -fx-background-color: transparent;
+    -fx-padding: 0 5; /* 给左右两栏留一点空隙 */
+}

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.web.WebView?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.jc.loganalysis.HelloController"
+            stylesheets="@light-theme.css"
+            prefWidth="1200" prefHeight="800">
+
+    <top>
+        <HBox styleClass="top-bar" alignment="CENTER_LEFT" spacing="20">
+            <Label text="智能日志诊断系统" styleClass="header-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Button text="导入日志" onAction="#onImportLog" styleClass="secondary-button"/>
+
+            <Button text="设置" onAction="#onSettings" styleClass="secondary-button"/>
+        </HBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.4" style="-fx-padding: 15;">
+
+            <VBox spacing="10" style="-fx-padding: 0 10 0 0;">
+                <Label text="原始堆栈输入" style="-fx-font-weight: bold; -fx-text-fill: #4b5563;"/>
+
+                <TextArea fx:id="logInputArea"
+                          promptText="请粘贴日志信息..."
+                          wrapText="false"
+                          VBox.vgrow="ALWAYS"/>
+
+                <HBox alignment="CENTER_RIGHT" spacing="15">
+                    <Button text="清空内容" styleClass="secondary-button"/>
+                    <Button fx:id="diagnoseButton" text="开始智能诊断" styleClass="action-button" onAction="#onDiagnoseClicked"/>
+                </HBox>
+            </VBox>
+
+            <VBox spacing="10" HBox.hgrow="ALWAYS"> <Label text="AI 分析报告" style="-fx-font-weight: bold; -fx-text-fill: #4b5563;"/>
+
+                <StackPane styleClass="web-view-container" VBox.vgrow="ALWAYS">
+                    <padding>
+                        <Insets top="1" right="1" bottom="1" left="1"/>
+                    </padding>
+
+                    <WebView fx:id="resultWebView" prefHeight="-1.0" prefWidth="-1.0"/>
+                </StackPane>
+            </VBox>
+
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-background-color: #3b82f6; -fx-padding: 5 15;">
+            <Label text="系统就绪" style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="JavaFX 25 Running" style="-fx-text-fill: rgba(255,255,255,0.8); -fx-font-size: 12px;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
